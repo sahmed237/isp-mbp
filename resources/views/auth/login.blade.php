@@ -266,8 +266,42 @@
                     </button>
                 </form>
 
+                <!-- Quick Demo Role Switcher -->
+                <div class="pt-5 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Quick Demo Roles</span>
+                        <span class="text-[10px] font-mono text-slate-400">Click to auto-fill</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                        <button type="button" onclick="setCredentials('superadmin@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Super Admin
+                        </button>
+                        <button type="button" onclick="setCredentials('orgadmin@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Org Admin
+                        </button>
+                        <button type="button" onclick="setCredentials('opsmanager@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Ops Manager
+                        </button>
+                        <button type="button" onclick="setCredentials('billing@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Billing Manager
+                        </button>
+                        <button type="button" onclick="setCredentials('netadmin@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Net Admin
+                        </button>
+                        <button type="button" onclick="setCredentials('support@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Support Desk
+                        </button>
+                        <button type="button" onclick="setCredentials('accountant@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Accountant
+                        </button>
+                        <button type="button" onclick="setCredentials('readonly@isp-mbp.local')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-500/10 border border-slate-200/80 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/40 text-left font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+                            Read Only
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Self-Service Portal Links -->
-                <div class="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <a href="{{ route('portal.login') }}" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
                         Subscriber Portal &rarr;
                     </a>
@@ -284,5 +318,12 @@
         </div>
 
     </div>
+
+    <script>
+        function setCredentials(email) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = 'Password123!';
+        }
+    </script>
 </body>
 </html>
