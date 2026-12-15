@@ -4,86 +4,75 @@
 @section('page_title', 'FreeRADIUS AAA Infrastructure')
 
 @section('content')
-<div class="space-y-6">
-
-    <!-- Flash Messages -->
-    @if(session('success'))
-    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center justify-between">
-        <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            <span>{{ session('success') }}</span>
-        </div>
-        <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700">&times;</button>
-    </div>
-    @endif
+<div class="space-y-5">
 
     <!-- AAA Live Statistics Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <!-- Card 1: Active Sessions -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4.5 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Online Subscribers</span>
-                <span class="flex h-2.5 w-2.5 relative">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Online Subscribers</span>
+                <span class="flex h-2 w-2 relative">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
             </div>
-            <div class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+            <div class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight tabular-nums">
                 {{ number_format($stats['active_sessions']) }}
             </div>
             <div class="text-[11px] text-slate-400">Live active RADIUS sessions</div>
         </div>
 
         <!-- Card 2: NAS Routers -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4.5 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">NAS Routers</span>
-                <div class="p-1.5 rounded-lg bg-blue-500/10 text-blue-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">NAS Routers</span>
+                <div class="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
                 </div>
             </div>
-            <div class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+            <div class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight tabular-nums">
                 {{ number_format($stats['total_nas']) }}
             </div>
             <div class="text-[11px] text-slate-400">Registered MikroTik / BNGs</div>
         </div>
 
         <!-- Card 3: Today's Auth Success -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4.5 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Auth Accepted</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">24h</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Auth Accepted</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">24h</span>
             </div>
-            <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+            <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight tabular-nums">
                 {{ number_format($stats['today_success']) }}
             </div>
             <div class="text-[11px] text-slate-400">Successful authentications</div>
         </div>
 
         <!-- Card 4: Today's Auth Rejections -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4.5 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Auth Rejected</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400">24h</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Auth Rejected</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">24h</span>
             </div>
-            <div class="text-3xl font-black text-rose-600 dark:text-rose-400 tracking-tight">
+            <div class="text-2xl font-bold text-rose-600 dark:text-rose-400 tracking-tight tabular-nums">
                 {{ number_format($stats['today_failed']) }}
             </div>
             <div class="text-[11px] text-slate-400">Failed password / blocked</div>
         </div>
 
         <!-- Card 5: Bandwidth Today -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4.5 shadow-xs space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Traffic Today</span>
-                <div class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Traffic Today</span>
+                <div class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
                 </div>
             </div>
-            <div class="text-2xl font-black text-brand-600 dark:text-brand-400 tracking-tight truncate">
+            <div class="text-xl font-bold text-brand-600 dark:text-brand-400 tracking-tight truncate font-mono tabular-nums">
                 {{ $stats['today_total_formatted'] }}
             </div>
-            <div class="text-[10px] text-slate-400 flex items-center justify-between">
+            <div class="text-[10px] text-slate-400 flex items-center justify-between font-mono tabular-nums">
                 <span>&darr; {{ $stats['today_download_formatted'] }}</span>
                 <span>&uarr; {{ $stats['today_upload_formatted'] }}</span>
             </div>
@@ -91,7 +80,7 @@
     </div>
 
     <!-- Main Navigation & Filter Header -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-6">
+    <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-5">
 
         <!-- Tab Controls & Quick Actions -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">

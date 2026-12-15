@@ -27,7 +27,9 @@ use App\Policies\ResellerPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\SubscriptionPolicy;
 use App\Policies\UserPolicy;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\Models\Role;
 
@@ -65,6 +67,34 @@ class AppServiceProvider extends ServiceProvider
             if ($user && method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin()) {
                 return true;
             }
+        });
+
+        // Share live NOC & operational indicators with Admin navigation & topbar
+        View::composer(['layouts.navigation', 'layouts.topbar'], function ($view): void {
+            $pendingResellersCount = 0;
+            $alertDevices = collect();
+            $recentAuditAlerts = collect();
+
+            if (Auth::check()) {
+                try {
+                    $pendingResellersCount = Reseller::where('status', 'pending')->count();
+                    $alertDevices = NetworkDevice::whereIn('status', ['warning', 'offline'])
+                        ->latest('updated_at')
+                        ->limit(3)
+                        ->get();
+                    $recentAuditAlerts = AuditLog::latest('created_at')
+                        ->limit(4)
+                        ->get();
+                } catch (\Throwable) {
+                    // Fallback gracefully if tables are unavailable during bootstrap
+                }
+            }
+
+            $view->with([
+                'navPendingResellersCount' => $pendingResellersCount,
+                'topbarAlertDevices' => $alertDevices,
+                'topbarRecentAudits' => $recentAuditAlerts,
+            ]);
         });
     }
 }
