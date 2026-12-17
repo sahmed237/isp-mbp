@@ -88,7 +88,7 @@ class Setting extends Model
      */
     public static function getCompanyInfo(): array
     {
-        $name = (string) (static::get('website_brand_name') ?: static::get('company_legal_name') ?: static::get('platform_name') ?: static::get('company_name') ?: 'Trustdata Broadband');
+        $name = (string) (static::get('company_legal_name') ?: static::get('website_brand_name') ?: static::get('platform_name') ?: static::get('company_name') ?: 'Trustdata Broadband');
 
         return [
             'name' => $name,

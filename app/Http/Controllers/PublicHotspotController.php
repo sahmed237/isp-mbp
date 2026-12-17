@@ -31,7 +31,7 @@ class PublicHotspotController extends Controller
         $packages = Package::where('status', 'active')
             ->where(function ($q) {
                 $q->where('connection_type', 'hotspot')
-                  ->orWhere('connection_type', 'all');
+                    ->orWhere('connection_type', 'all');
             })
             ->orderBy('price', 'asc')
             ->get();
@@ -41,10 +41,12 @@ class PublicHotspotController extends Controller
         }
 
         $companyInfo = Setting::getCompanyInfo();
+        $site = Setting::getWebsiteInfo();
         $paystackActive = (bool) Setting::get('paystack_active', false);
         $monnifyActive = (bool) Setting::get('monnify_active', false);
+        $zainpayActive = (bool) Setting::get('zainpay_active', false);
 
-        return view('public.hotspot.index', compact('packages', 'companyInfo', 'paystackActive', 'monnifyActive'));
+        return view('public.hotspot.index', compact('packages', 'companyInfo', 'site', 'paystackActive', 'monnifyActive', 'zainpayActive'));
     }
 
     /**
@@ -54,7 +56,7 @@ class PublicHotspotController extends Controller
     {
         $validated = $request->validate([
             'package_id' => ['required', 'exists:packages,id'],
-            'payment_method' => ['required', 'string', 'in:paystack,monnify'],
+            'payment_method' => ['required', 'string', 'in:paystack,monnify,zainpay'],
             'customer_email' => ['required', 'string', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^\+?[0-9\s\-()]{10,20}$/'],
         ], [
@@ -78,7 +80,7 @@ class PublicHotspotController extends Controller
         $email = trim($validated['customer_email']);
         $phone = trim($validated['customer_phone']);
 
-        $reference = 'HSP-' . time() . '-' . strtoupper(Str::random(5));
+        $reference = 'HSP-'.time().'-'.strtoupper(Str::random(5));
         $amount = (float) $package->price;
 
         $callbackUrl = route('public.hotspot.callback', ['gateway' => $method]);
@@ -120,7 +122,7 @@ class PublicHotspotController extends Controller
             'id' => 0,
             'balance_due' => $amount,
             'total_amount' => $amount,
-            'invoice_number' => 'HS-VCH-' . strtoupper(Str::random(6)),
+            'invoice_number' => 'HS-VCH-'.strtoupper(Str::random(6)),
             'customer' => (object) ['full_name' => "Hotspot User ({$phone})"],
         ];
 
@@ -143,11 +145,11 @@ class PublicHotspotController extends Controller
                 'response_payload' => $rawResponse,
             ]);
 
-            if (!empty($initResult->redirectUrl)) {
+            if (! empty($initResult->redirectUrl)) {
                 return redirect()->away($initResult->redirectUrl);
             }
         } catch (\Throwable $e) {
-            Log::error("Public Hotspot Checkout Error ({$method}): " . $e->getMessage(), [
+            Log::error("Public Hotspot Checkout Error ({$method}): ".$e->getMessage(), [
                 'package_id' => $package->id,
                 'attempt_id' => $attempt->id,
             ]);
@@ -160,7 +162,7 @@ class PublicHotspotController extends Controller
 
             return redirect()->route('public.hotspot.index')
                 ->withInput()
-                ->with('error', "Payment gateway error: " . $e->getMessage());
+                ->with('error', 'Payment gateway error: '.$e->getMessage());
         }
 
         $attempt->update([
@@ -191,10 +193,10 @@ class PublicHotspotController extends Controller
         if ($payRef) {
             $attempt = PaymentAttempt::where('reference', $payRef)->latest()->first();
         }
-        if (!$attempt && $txnRef) {
+        if (! $attempt && $txnRef) {
             $attempt = PaymentAttempt::where('reference', $txnRef)->latest()->first();
         }
-        if (!$attempt) {
+        if (! $attempt) {
             $attempt = PaymentAttempt::where('payment_method', $gateway)
                 ->whereNull('invoice_id')
                 ->latest()
@@ -215,7 +217,7 @@ class PublicHotspotController extends Controller
                 ->with('info', "Payment was cancelled or was not completed on {$gateway}. You may try again whenever you are ready.");
         }
 
-        if (!$reference) {
+        if (! $reference) {
             return redirect()->route('public.hotspot.index')
                 ->with('info', 'No completed payment transaction was detected.');
         }
@@ -248,7 +250,7 @@ class PublicHotspotController extends Controller
                 $packageId = $attempt?->request_payload['package_id'] ?? null;
                 $package = $packageId ? Package::find($packageId) : null;
 
-                if (!$package) {
+                if (! $package) {
                     // Fallback to finding by price or first active hotspot package
                     $package = Package::where('status', 'active')
                         ->where('price', '<=', $result->amountPaid)
@@ -256,7 +258,7 @@ class PublicHotspotController extends Controller
                         ->first();
                 }
 
-                if (!$package) {
+                if (! $package) {
                     throw new \Exception('Matching hotspot package could not be resolved for this transaction.');
                 }
 
@@ -295,7 +297,7 @@ class PublicHotspotController extends Controller
             return redirect()->route('public.hotspot.index')
                 ->with('error', "Payment was not confirmed by {$gateway}. Please contact support if you were debited.");
         } catch (\Throwable $e) {
-            Log::error("Public Hotspot Callback Verification Error ({$gateway}): " . $e->getMessage(), [
+            Log::error("Public Hotspot Callback Verification Error ({$gateway}): ".$e->getMessage(), [
                 'reference' => $reference,
                 'attempt_id' => $attempt?->id,
             ]);
@@ -309,7 +311,7 @@ class PublicHotspotController extends Controller
             }
 
             return redirect()->route('public.hotspot.index')
-                ->with('error', 'Payment verification encountered an issue: ' . $e->getMessage());
+                ->with('error', 'Payment verification encountered an issue: '.$e->getMessage());
         }
     }
 
@@ -349,7 +351,7 @@ class PublicHotspotController extends Controller
                 ->orWhere('username', $search)
                 ->first();
 
-            if (!$voucher) {
+            if (! $voucher) {
                 $attempt = PaymentAttempt::where('customer_phone', 'like', "%{$search}%")
                     ->orWhere('reference', $search)
                     ->whereNotNull('voucher_id')
@@ -369,6 +371,7 @@ class PublicHotspotController extends Controller
         }
 
         $companyInfo = Setting::getCompanyInfo();
+
         return view('public.hotspot.lookup', compact('companyInfo'));
     }
 }
