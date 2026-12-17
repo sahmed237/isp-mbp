@@ -36,17 +36,17 @@
                     },
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            300: '#a5b4fc',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                            950: '#1e1b4b',
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#0d9488',
+                            600: '#0e8f55',
+                            700: '#0b7444',
+                            800: '#0a3566',
+                            900: '#072447',
+                            950: '#04172e',
                         }
                     }
                 }
@@ -72,7 +72,7 @@
     <div class="min-h-full grid grid-cols-1 lg:grid-cols-12">
 
         <!-- Left Showcase Column: Enterprise NOC Branding -->
-        <div class="hidden lg:flex lg:col-span-7 relative overflow-hidden bg-slate-950 text-white flex-col justify-between p-12 xl:p-16 border-r border-slate-800/80">
+        <div class="hidden lg:flex lg:col-span-7 relative overflow-hidden bg-gradient-to-br from-[#04172e] via-[#072447] to-[#063a3e] text-white flex-col justify-between p-12 xl:p-16 border-r border-slate-800/80">
             <!-- Subtle Architectural Grid & Ambient Glow -->
             <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:36px_36px]"></div>
             <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-brand-600/20 blur-3xl pointer-events-none"></div>
@@ -80,17 +80,15 @@
 
             <!-- Top Brand Header -->
             <div class="relative z-10 flex items-center justify-between">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-lg shadow-brand-600/30 ring-1 ring-white/15">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
+                <a href="{{ route('home') }}" class="flex items-center gap-3.5 group">
+                    <div class="bg-white rounded-xl px-3.5 py-2 shadow-lg">
+                        <img src="{{ asset('images/trustdata-logo.png') }}" alt="Trustdata Broadband" class="h-8 w-auto object-contain">
                     </div>
                     <div>
-                        <span class="text-base font-bold tracking-tight text-white block leading-none">ISP-MBP Portal</span>
-                        <span class="text-[11px] font-mono text-slate-400 tracking-wide">NETWORK &amp; BILLING OPERATIONS</span>
+                        <span class="text-xs font-bold tracking-tight text-white block leading-none">ISP-MBP Portal</span>
+                        <span class="text-[10px] font-mono text-brand-300 tracking-wide">OPERATIONS CONTROL</span>
                     </div>
-                </div>
+                </a>
 
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-400">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -301,12 +299,15 @@
                 </div>
 
                 <!-- Self-Service Portal Links -->
-                <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <a href="{{ route('home') }}" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
+                        &larr; Public Website
+                    </a>
                     <a href="{{ route('portal.login') }}" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
-                        Subscriber Portal &rarr;
+                        Subscriber Portal
                     </a>
                     <a href="{{ route('reseller.login') }}" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
-                        Voucher Agent Portal &rarr;
+                        Agent Portal
                     </a>
                 </div>
             </div>

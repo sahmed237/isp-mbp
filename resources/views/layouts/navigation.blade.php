@@ -3,23 +3,16 @@
         sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         sidebarCollapsed ? 'lg:w-[72px]' : 'lg:w-64'
     ]"
-    class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-950 border-r border-slate-800/80 text-slate-400 flex flex-col transition-all duration-200 ease-out lg:static lg:inset-auto select-none shrink-0"
+    class="fixed inset-y-0 left-0 z-50 w-64 bg-[#04172e] border-r border-slate-800/80 text-slate-400 flex flex-col transition-all duration-200 ease-out lg:static lg:inset-auto select-none shrink-0"
 >
     <!-- Brand & Organization Header -->
-    <div class="h-15 min-h-[60px] flex items-center justify-between px-4 border-b border-slate-800/80">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-3 min-w-0 group" title="ISP-MBP Console">
-            <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/25 ring-1 ring-white/15 shrink-0 group-hover:bg-brand-500 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
+    <div class="h-15 min-h-[60px] flex items-center justify-between px-4 border-b border-white/10">
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 min-w-0 group" title="Trustdata Broadband Console">
+            <div x-show="!sidebarCollapsed" class="bg-white rounded-lg px-2.5 py-1.5 shadow-sm flex items-center">
+                <img src="{{ asset('images/trustdata-logo.png') }}" alt="Trustdata Broadband" class="h-6 w-auto object-contain">
             </div>
-            <div x-show="!sidebarCollapsed" x-transition.opacity class="flex flex-col min-w-0">
-                <span class="font-bold text-sm tracking-tight text-white truncate leading-tight">
-                    ISP-MBP
-                </span>
-                <span class="text-[11px] text-slate-400 truncate leading-tight">
-                    {{ Auth::user()->organization?->name ?? 'Operations Control' }}
-                </span>
+            <div x-show="sidebarCollapsed" x-cloak class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white font-black text-xs shadow-md ring-1 ring-white/15 shrink-0">
+                TD
             </div>
         </a>
 

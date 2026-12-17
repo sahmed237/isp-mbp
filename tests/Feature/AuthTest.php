@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
@@ -20,7 +19,7 @@ class AuthTest extends TestCase
 
     public function test_guest_can_view_login_page(): void
     {
-        $response = $this->get('/login');
+        $response = $this->get('/admin/login');
 
         $response->assertStatus(200);
         $response->assertSee('ISP-MBP Portal');
@@ -30,14 +29,14 @@ class AuthTest extends TestCase
     {
         $user = User::where('email', 'superadmin@isp-mbp.local')->first();
 
-        $response = $this->actingAs($user)->get('/login');
+        $response = $this->actingAs($user)->get('/admin/login');
 
         $response->assertRedirect(route('dashboard'));
     }
 
     public function test_user_can_authenticate_with_valid_credentials(): void
     {
-        $response = $this->post('/login', [
+        $response = $this->post('/admin/login', [
             'email' => 'superadmin@isp-mbp.local',
             'password' => 'Password123!',
         ]);
@@ -48,7 +47,7 @@ class AuthTest extends TestCase
 
     public function test_user_cannot_authenticate_with_invalid_password(): void
     {
-        $response = $this->post('/login', [
+        $response = $this->post('/admin/login', [
             'email' => 'superadmin@isp-mbp.local',
             'password' => 'WrongPassword!',
         ]);
@@ -68,7 +67,7 @@ class AuthTest extends TestCase
             'status' => 'inactive',
         ]);
 
-        $response = $this->post('/login', [
+        $response = $this->post('/admin/login', [
             'email' => 'inactive_staff_test@isp-mbp.local',
             'password' => 'Password123!',
         ]);
@@ -83,7 +82,7 @@ class AuthTest extends TestCase
     {
         $user = User::where('email', 'superadmin@isp-mbp.local')->first();
 
-        $response = $this->actingAs($user)->post('/logout');
+        $response = $this->actingAs($user)->post('/admin/logout');
 
         $response->assertRedirect(route('login'));
         $this->assertGuest();
@@ -93,11 +92,11 @@ class AuthTest extends TestCase
     {
         $user = User::where('email', 'readonly@isp-mbp.local')->first();
 
-        $response = $this->actingAs($user)->get('/profile');
+        $response = $this->actingAs($user)->get('/admin/profile');
         $response->assertStatus(200);
         $response->assertSee($user->name);
 
-        $updateResponse = $this->actingAs($user)->put('/profile', [
+        $updateResponse = $this->actingAs($user)->put('/admin/profile', [
             'name' => 'Khadijah Usman Updated',
             'phone' => '+234 803 999 8888',
         ]);

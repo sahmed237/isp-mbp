@@ -21,6 +21,7 @@ use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PlaceholderController;
 use App\Http\Controllers\PublicHotspotController;
 use App\Http\Controllers\PublicInvoicePaymentController;
+use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\RadiusController;
 use App\Http\Controllers\ResellerController;
 use App\Http\Controllers\ResellerPortalController;
@@ -50,9 +51,15 @@ Route::prefix('hotspot')->name('public.hotspot.')->group(function () {
     Route::match(['get', 'post'], '/lookup', [PublicHotspotController::class, 'lookup'])->name('lookup');
 });
 
-// Guest Authentication Routes (Admin Staff)
-Route::middleware('guest:web')->group(function () {
-    Route::get('/', fn () => redirect()->route('login'));
+// Public-Facing ISP Website & Installation Lead Capture
+Route::get('/', [PublicSiteController::class, 'home'])->name('home');
+Route::post('/request-installation', [PublicSiteController::class, 'storeInstallationRequest'])
+    ->name('public.installation.store')
+    ->middleware('throttle:10,1');
+
+// Admin Entry & Guest Authentication Routes (Admin Staff)
+Route::get('/admin', fn () => auth('web')->check() ? redirect()->route('dashboard') : redirect()->route('login'));
+Route::prefix('admin')->middleware('guest:web')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
@@ -117,8 +124,8 @@ Route::prefix('reseller')->name('reseller.')->group(function () {
     });
 });
 
-// Authenticated Administrative Routes
-Route::middleware('auth:web')->group(function () {
+// Authenticated Administrative Routes (/admin/*)
+Route::prefix('admin')->middleware('auth:web')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Profile & Credentials

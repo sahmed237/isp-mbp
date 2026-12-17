@@ -27,7 +27,7 @@ class SettingController extends Controller
         $this->ensureSuperAdmin();
 
         $group = $request->query('group', 'general');
-        $validGroups = ['general', 'email', 'payments', 'notifications'];
+        $validGroups = ['general', 'website', 'email', 'payments', 'notifications'];
 
         if (! in_array($group, $validGroups, true)) {
             $group = 'general';
@@ -38,6 +38,10 @@ class SettingController extends Controller
                 ['key' => 'allow_pppoe_hotspot_voucher_purchase'],
                 ['value' => '1', 'group' => 'general', 'type' => 'boolean']
             );
+        }
+
+        if ($group === 'website') {
+            Setting::ensureWebsiteDefaults();
         }
 
         // Self-heal and ensure payment settings are in payments group and correctly typed

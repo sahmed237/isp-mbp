@@ -7,7 +7,6 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Models\Customer;
 use App\Models\Organization;
-use App\Models\Package;
 use App\Models\User;
 use Tests\TestCase;
 
@@ -20,7 +19,7 @@ class AuditLogTest extends TestCase
 
         Customer::where('email', 'audit_cust@test.local')->forceDelete();
 
-        $response = $this->actingAs($admin)->post('/customers', [
+        $response = $this->actingAs($admin)->post('/admin/customers', [
             'organization_id' => $org->id,
             'first_name' => 'Auditable',
             'last_name' => 'Customer',
@@ -49,13 +48,13 @@ class AuditLogTest extends TestCase
     {
         $superAdmin = User::where('email', 'superadmin@isp-mbp.local')->first();
 
-        $response = $this->actingAs($superAdmin)->get('/audit-logs');
+        $response = $this->actingAs($superAdmin)->get('/admin/audit-logs');
         $response->assertStatus(200);
         $response->assertSee('Security Audit Logs');
 
         $latestLog = AuditLog::latest('created_at')->first();
         if ($latestLog) {
-            $showResponse = $this->actingAs($superAdmin)->get("/audit-logs/{$latestLog->id}");
+            $showResponse = $this->actingAs($superAdmin)->get("/admin/audit-logs/{$latestLog->id}");
             $showResponse->assertStatus(200);
             $showResponse->assertSee("Audit Record #{$latestLog->id}");
         }
@@ -68,7 +67,7 @@ class AuditLogTest extends TestCase
 
         if ($latestLog) {
             // No DELETE route exists for audit logs
-            $response = $this->actingAs($superAdmin)->delete("/audit-logs/{$latestLog->id}");
+            $response = $this->actingAs($superAdmin)->delete("/admin/audit-logs/{$latestLog->id}");
             $response->assertStatus(405); // Method Not Allowed
         }
     }

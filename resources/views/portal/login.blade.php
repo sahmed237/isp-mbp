@@ -8,21 +8,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
 </head>
-<body class="h-full flex flex-col justify-center items-center p-4 relative overflow-hidden bg-slate-950 text-slate-100">
+<body class="h-full flex flex-col justify-center items-center p-4 relative overflow-hidden bg-gradient-to-br from-[#04172e] via-[#072447] to-[#063a3e] text-slate-100">
 
     <!-- Ambient Glowing Background Circles -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-teal-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-md w-full space-y-6 relative z-10">
 
         <!-- Brand Header -->
-        <div class="text-center space-y-2">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white mx-auto shadow-xl shadow-indigo-500/25">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
+        <div class="text-center space-y-3">
+            <a href="{{ route('home') }}" class="inline-flex bg-white px-4 py-2.5 rounded-2xl shadow-xl">
+                <img src="{{ asset('images/trustdata-logo.png') }}" alt="Trustdata Broadband" class="h-9 w-auto object-contain">
+            </a>
             <h1 class="text-2xl font-black text-white tracking-tight">Customer Self-Service Portal</h1>
-            <p class="text-xs text-slate-400">View active subscription, check live speeds, download invoices & pay online.</p>
+            <p class="text-xs text-slate-300">View active subscription, check live speeds, download invoices &amp; pay online.</p>
         </div>
 
         @if(session('info'))
@@ -60,15 +60,14 @@
                     <span class="text-[11px] text-slate-400">Default password: <strong class="text-slate-300">123456</strong></span>
                 </div>
 
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all">
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0a3566] to-[#0e8f55] hover:from-[#072447] hover:to-[#0b7444] text-white font-bold text-xs shadow-lg shadow-emerald-600/25 transition-all">
                     Sign In to Portal &rarr;
                 </button>
             </form>
 
-            <div class="pt-4 border-t border-slate-800/80 text-center">
-                <a href="{{ route('login') }}" class="text-xs text-slate-400 hover:text-slate-300">
-                    Are you an ISP Staff Member? <strong class="text-indigo-400 underline">Admin Login</strong>
-                </a>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                <a href="{{ route('home') }}" class="hover:text-white">&larr; Back to Website</a>
+                <a href="{{ route('login') }}" class="hover:text-emerald-300 font-semibold">Staff Admin Login</a>
             </div>
         </div>
 
